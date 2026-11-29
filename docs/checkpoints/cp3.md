@@ -99,7 +99,7 @@ The estimates describe associations in the pilot data. They do not establish cau
 
 - **Purpose:** verify that the analysis is reproducible, respects the frozen protocol and temporal safeguards, and preserves the single-use held-out evaluation.
 - **Inputs:** `snapshots/assessed_snapshot.db`, committed `results/` artefacts, and synthetic fixtures in `tests/`.
-- **Reference environment:** Python 3.12.3 with the repository's pinned dependencies. The separately recorded Linux clean-checkout verification used Python 3.13.18; these are distinct verification environments.
+- **Reference environment:** Python 3.12.6 with the repository pinned dependencies; the documented clean-checkout verification below was performed on Windows.
 
 ### Clean-checkout commands
 
@@ -130,23 +130,7 @@ python3 -m venv .venv
 7. Collected origins, usable pairs and eligible pairs are reported separately.
 8. Post-test inference and full-window EDA are identified as post-test outputs.
 
-### Recorded verification
-
-The independent clean-checkout verification was performed from the `cp3-submission` tag in a fresh Linux clone using Python 3.13.18 and a fresh virtual environment.
-
-| Verification | Expected result | Actual result |
-|---|---|---|
-| Dependency installation | Pinned requirements install successfully | Completed |
-| Full automated test suite | All tests pass | 286 passed in 41 seconds |
-| Snapshot verification (`uzair.cli verify`) | All raw responses verified; no hash mismatches | 2,638 raw responses processed; 0 hash mismatches |
-| Duplicate-run integrity guard | Existing selection run prevents an unintended second run | Correctly refused a second run because `run-001` already existed |
-| Q1–Q4 inference | Results reproduce the recorded estimates and Holm-adjusted results | Matched within 1e-12 |
-| EDA workflow | EDA completes and produces chart outputs | Six charts were reported in the clean-checkout run; the specific EDA mode was not recorded |
-| Post-test evaluation | Recorded held-out metrics and Rule B outcome are reproduced without rerunning the first evaluation | Metrics and Rule B outcome reproduced; outputs written to `/tmp` |
-
-These were post-tag verification checks. They did not modify the frozen submission tag or rerun the first held-out test evaluation. The detailed terminal output for this Linux verification was not retained.
-
-### Additional clean-checkout verification (Windows, 26 November 2026)
+### Clean-checkout verification (Windows, 26 November 2026)
 
 A separate verification was performed from the annotated `cp3-submission` tag in a fresh Windows clone using Python 3.12.6 (the project requires Python >=3.10).
 
@@ -169,7 +153,26 @@ The post-test evaluation reported:
 - Persistence: RMSE 8.8687, MAE 6.4977, skill 0.0000.
 - Rule B: `promising: false`; `weather_adds_information: false`.
 
-The original single held-out test evaluation was not rerun. The post-test evaluation was explicitly labelled as post-test work and its generated artefacts were preserved outside the clean checkout after verification. The existing selection output and frozen submission files were not modified.
+The original single held-out test evaluation was not rerun.
+
+### Supplementary post-test assumption diagnostics
+
+The following diagnostics were run after the first held-out evaluation. ACF uses the native three-hour grid; Durbin-Watson values are the observed per-city ranges.
+
+| Model | n | Shapiro-Wilk p | Breusch-Pagan p | Mean residual ACF (lag 1) | Per-city Durbin-Watson range |
+|---|---:|---:|---:|---:|---:|
+| Q1 | 424 | <0.001 | <0.001 | 0.674 | 0.316-0.825 |
+| Q2 | 424 | <0.001 | <0.001 | 0.690 | 0.281-0.908 |
+| Q3 | 424 | <0.001 | <0.001 | 0.681 | 0.289-0.825 |
+| Q4 | 312 | <0.001* | <0.001 | 0.467 | 0.688-1.230 |
+
+*Q4 is a binary-outcome linear probability model; residual normality is not an assumption required for this model, so its Shapiro-Wilk result is reported descriptively and is not treated as a model failure.*
+
+For Q3, VIF values were 1.48 (wind), 4.01 (temperature), 2.50 (humidity), 1.12 (precipitation), 1.85 (hour_sin) and 1.82 (hour_cos); all are below the commonly used threshold of 5. The seven Q3 leave-one-day-out coefficients ranged from 0.593 to 1.215, remained positive, and matched the corresponding frozen inference sensitivity results to floating-point precision.
+
+Across Q1-Q4, the Breusch-Pagan results indicate heteroskedasticity, while the positive mean lag-1 residual ACF values indicate temporal dependence. These are supplementary post-test diagnostics only; they do not alter the frozen estimates, model selection, or Rule A/B decisions.
+
+The post-test evaluation was explicitly labelled as post-test work and its generated artefacts were preserved outside the clean checkout after verification. The existing selection output and frozen submission files were not modified.
 
 The Windows verification used a detached checkout at the annotated `cp3-submission` tag, as expected. The integrity dry-run used a separate output path because the existing `run-001` directory was already present; no new selection run was created.
 

@@ -210,7 +210,7 @@ My verification and contribution:
 
 I checked the relevant repository files, Git history, tags and recorded analysis outputs myself. I decided which suggested changes were appropriate, edited the documentation and ran the verification commands.
 
-I also performed the independent clean-checkout verification from the `cp3-submission` tag in a fresh Linux clone using Python 3.13.18. The full test suite returned 286 passed in 41 seconds. Snapshot verification processed 2,638 raw responses with 0 hash mismatches. The duplicate-run guard correctly refused a second selection run, Q1–Q4 results matched within 1e-12, and the post-test evaluation reproduced the recorded metrics and Rule B outcome. The original held-out evaluation was not rerun.
+I also performed the independent Windows clean-checkout verification from the `cp3-submission` tag using Python 3.12.6. The full test suite returned 286 passed in 104.89 seconds. Snapshot verification processed 2,638 raw responses with 0 hash mismatches. The integrity dry-run, full-window EDA and post-test evaluation completed. The original held-out evaluation was not rerun.
 
 I updated the README, CP3 checkpoint report, demo-output note and evidence register. These documentation changes were committed as `66cec4d` (`docs: finalise CP3 checkpoint evidence`). The `cp3-submission` and `late-freeze-20261125-0954` tags were left unchanged.
 
