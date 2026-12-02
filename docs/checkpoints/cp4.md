@@ -4,7 +4,7 @@
 **Full commit hash:** Recorded in `docs/checkpoints/evidence-register.md` in a commit made after the tag (a commit cannot contain its own hash).  
 **Issues:** CP4 issues #28–#35 (closed with links to this report); #7 remains open by decision.  
 **Decisions:** 0013 (scope, fixed before any CP4 code), 0014 (implementation notes, including the use of the frozen row derivation); 0006 section 4 (attribution).  
-**Application commits on `cp4-app`:** `b3d1d85` (app, read API, collect-now, advisory, dashboard), `c44f527` (application tests), `d7333b5` (value measures V1–V4). Documentation commit: recorded in the evidence register.  
+**Application commits on `cp4-app`:** `b3d1d85` (app, read API, collect-now, advisory, dashboard), `c44f527` (application tests), `d7333b5` (value measures V1–V4), `1540795` (dashboard charts and exploration). Documentation commit: recorded in the evidence register.
 **Frozen CP1–CP3 state:** collector `0726522`; `cp3-submission` `49d555beb284f4e2bbc67791b23d26c5efb1e393`; model freeze `late-freeze-20261125-0954`. None of it was changed.
 
 **Dates.** The Module Leader confirmed that checkpoints have no separate deadlines and that checkpoint hashes and evidence are submitted with the final report (`docs/approval/approval-record.md`, email of 2026-10-28). The official final project submission deadline is **14 December 2026**, as stated in the LMS. All four checkpoints are submitted together as part of the complete project. The dates in Decision 0013 section 10 are personal development targets only; they are not official deadlines.
@@ -91,14 +91,12 @@ Expected: the guard passes and the evaluation completes (88 eligible pairs; full
 
 ## Actual results
 
-## Actual results
-
 | Verification | Actual result |
 |---|---|
 | Full automated suite (author's Windows machine) | **399 passed in 174.83 seconds**; Python 3.12, Windows, after Decision 0015 dashboard changes |
 | Full automated suite (cloud verification) | **399 passed** after the chart dashboard (Decision 0015) |
 | New CP4 boundary tests | 6 tests; all passed as part of the full test suite |
-| Post-test guard in a throwaway copy | Previously passed on commit `521a65d`; must be rerun against the final CP4 commit after the dashboard changes |
+| Post-test guard in a throwaway copy | Passed on final commit `1540795` in clean clone `uzair-guardcheck-final`; 88 eligible pairs; full RMSE 8.1223, no-weather 7.3725, persistence 8.8687; Rule B promising=false; weather_adds_information=false. Output: `results/post_test/20261202T205316Z` |
 | Manual dashboard check | Page renders with attribution, disclaimer, 20 assessed charts and table views; two additional live-demo charts appear when live data is available |
 | Live collect-now (author) | All eight cities have live records; live charts display latest-by-city values and the trend from two valid times |
 | Assessed snapshot | SHA-256 unchanged by the test suite and by collect-now, as verified by tests |
