@@ -118,7 +118,14 @@ Requests: {{ a.request_outcomes.logical_requests }} logical + {{ a.request_outco
 <h2>Limits of the evidence</h2>
 <ul class="lim">{% for l in limitations %}<li>{{ l }}</li>{% endfor %}</ul>
 
-<footer><p>{{ advisory.attribution }}</p><p>{{ advisory.disclaimer }}</p></footer>
+<footer><p>{{ advisory.attribution }}</p><p>{{ advisory.disclaimer }}</p>
+<p class="sources">Air-quality forecast data: Copernicus Atmosphere Monitoring Service (CAMS), CAMS Global atmospheric composition forecasts (DOI: 10.24381/04a0b097), accessed through the Open-Meteo Air Quality API.
+Weather: Open-Meteo with the <code>best_match</code> setting, which is not one fixed weather model; the model used may vary by location.
+Sources: <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://open-meteo.com/en/docs">weather API documentation</a>,
+<a href="https://open-meteo.com/en/docs/air-quality-api">Air Quality API</a>,
+<a href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts">CAMS Global dataset</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Charts, statistics and forecasts on this page are calculated by this project from the stored values; this page does not imply endorsement by Open-Meteo, CAMS or the weather-model providers.</p></footer>
 </main>
 <script>
 (function(){

@@ -215,3 +215,43 @@ I also performed the independent Windows clean-checkout verification from the `c
 I updated the README, CP3 checkpoint report, demo-output note and evidence register. These documentation changes were committed as `66cec4d` (`docs: finalise CP3 checkpoint evidence`). The `cp3-submission` and `late-freeze-20261125-0954` tags were left unchanged.
 
 Claude provided review suggestions and wording assistance. I independently checked the evidence, made the final decisions and carried out the repository changes and verification.
+
+### 2026-11-29 to 2026-12-03: CP4 planning, implementation review and verification
+
+**AI tool used:** Claude (Anthropic), chat interface and cloud environment.
+
+**Purpose:** Obtain limited assistance with the CP4 dashboard HTML and use a cloud environment to review and verify the completed CP4 implementation.
+
+### Assistance provided
+
+- Generated the dashboard HTML code used in `app/templates/dashboard.html`.
+- Reviewed the completed CP4 implementation and its documentation for consistency with Decisions 0013 and 0014.
+- Checked the CP4 test suite and the post-test guard in a separate cloud copy of the repository.
+- Reviewed the dashboard attribution and disclaimer wording and the documented CP4 boundaries.
+
+### My own work and contribution
+
+I independently planned and implemented the CP4 application and its functionality, including the FastAPI service, API endpoints, data collection integration, advisory logic, forecast integration, database separation, stakeholder-value measurement scripts, automated tests and project integration.
+
+I made the implementation decisions, reviewed and adapted the code, maintained the repository, ran the application on my Windows machine, tested live collection for all eight cities, and checked the dashboard in a browser.
+
+I maintained the project documentation and made the final decisions and repository edits. I used AI assistance for review, feedback and wording suggestions on some documentation, but checked and approved the final content myself.
+
+### Verification
+
+The completed CP4 test suite was checked in a cloud environment. The cloud verification reported **386 passing tests** and a successful post-test guard run in a separate throwaway copy of the repository.
+
+I independently ran the full test suite on my Windows machine on 2026-12-03:
+
+- Command: `.venv\Scripts\python.exe -m pytest -q`
+- Result: **386 passed**
+- Duration: **160.45 seconds**
+- Environment: Windows, Python 3.12
+
+The cloud verification was used as an additional check. It does not replace my own implementation, review or local testing.
+
+### Scope of AI-generated work
+
+The dashboard HTML in `app/templates/dashboard.html` was generated with AI assistance. The remaining CP4 implementation, project code, tests, integration and documentation were completed and maintained by me. AI-generated suggestions were reviewed rather than treated as verified project evidence.
+
+No AI-generated result was accepted as evidence without checking it against the repository, tests or application behaviour.
