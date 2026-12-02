@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UzAir pilot dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--text:#191919;--muted:#666666;--line:#d9d9d9;--series-1:#257de0;--base:#8a8a8a;
+--warn-bg:#fff4d6;--card:#f7f7f7}
+@media (prefers-color-scheme: dark){:root{--bg:#191919;--text:#efefef;--muted:#9c9c9c;--line:#3a3a3a;--series-1:#338ced;
+--base:#9c9c9c;--warn-bg:#3a3017;--card:#222222}}
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2rem 0}h2{font-size:1.15rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+.banner{background:var(--warn-bg);padding:.5rem .8rem;border-radius:6px;margin:.6rem 0}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;margin:.4rem 0}
+th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}th{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:0 .4rem;border:1px solid var(--line);border-radius:4px}
+.stale{font-weight:600}button{font:inherit;padding:.45rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}figure{margin:.8rem 0;padding:.6rem;background:var(--card);border-radius:6px}
+figcaption{font-size:.85rem;color:var(--muted)}svg{width:100%;height:auto}.lbl{font-size:12px;fill:var(--text)}.val{font-size:12px;fill:var(--text)}
+.axis{stroke:var(--line);stroke-width:1}.s1{fill:var(--series-1)}.base{fill:var(--base)}
+details summary{cursor:pointer;color:var(--muted)}ul.lim li{margin:.2rem 0}footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<h1>UzAir: modelled PM2.5 in Uzbek cities</h1>
+<p class="muted">Seven-day exploratory pilot (2–8 Nov 2026) and a live demonstration of the collection system.</p>
+<p class="banner"><strong>{{ advisory.meta.label }}</strong> applies to the advisory below and to collect-now records.
+CP3 results below are the <strong>{{ health.assessed.label }}</strong>.</p>
+
+<h2>Advisory (live demonstration)</h2>
+<p>{{ advisory.default_basis }}</p>
+<p><button id="collect" type="button">Collect now</button>
+<span id="collect-status" role="status" aria-live="polite" class="muted"></span></p>
+<table>
+<thead><tr><th>City</th><th class="num">Latest PM2.5 (µg/m³)</th><th>Valid time (UTC) and data age</th><th>Research-threshold flag</th></tr></thead>
+<tbody>
+{% for c in advisory.cities %}
+<tr><td>{{ c.city }}</td>
+{% if c.latest %}
+<td class="num">{{ "%.1f"|format(c.latest.pm2_5) }}</td>
+<td>{{ c.latest.valid_utc }}, {{ "%.1f"|format(c.latest.data_age_hours) }} h old
+{% if c.latest.stale %}<span class="tag stale">Stale</span>{% endif %}</td>
+<td>{{ flag_label(c.latest.research_threshold_flag) }}</td>
+{% else %}<td class="num">–</td><td colspan="2" class="muted">{{ c.note }}</td>{% endif %}
+</tr>
+{% endfor %}
+</tbody></table>
+<h3>Six-hour-ahead forecasts</h3>
+<p class="banner"><strong>{{ advisory.experimental_label }}</strong></p>
+<table>
+<thead><tr><th>City</th><th>Status</th><th class="num">Persistence</th><th class="num">No-weather</th><th class="num">Full</th><th>Target time (UTC)</th></tr></thead>
+<tbody>
+{% for c in advisory.cities %}{% set f = c.experimental_forecast %}
+<tr><td>{{ c.city }}</td>
+{% if f.status == "ok" %}
+<td>Forecast issued {{ f.issued_at_utc }}{% if f.stale %} <span class="tag stale">Stale</span>{% endif %}</td>
+<td class="num">{{ "%.1f"|format(f.persistence.forecast) }}</td>
+<td class="num">{{ "%.1f"|format(f.noweather.forecast) }}</td>
+<td class="num">{{ "%.1f"|format(f.full.forecast) }}</td><td>{{ f.target_valid_utc }}</td>
+{% elif f.status == "model_unavailable" %}<td colspan="5">Model unavailable. {{ f.reason }}</td>
+{% else %}<td colspan="5">Unavailable: {{ f.reason }}</td>{% endif %}</tr>
+{% endfor %}
+</tbody></table>
+<p class="muted">Forecasts use only exact t, t−3 h and t−6 h rows of the same city on the native three-hourly UTC grid; a missing row gives "Unavailable", never a substitute.</p>
+
+<h2>Collection health</h2>
+<h3>Live demonstration database</h3>
+{% set lo = health.live.request_outcomes %}
+{% if lo %}
+<p>Requests: {{ lo.logical_requests }} logical ({{ lo.success }} successful, {{ lo.failed }} failed, {{ lo.duplicate }} duplicate,
+{{ lo.quarantined }} quarantined); {{ lo.retries }} retries, {{ lo.http_attempts }} HTTP attempts.
+{% if health.live.stale_alert %}<span class="tag stale">Stale alert: {{ health.live.stale_cities|join(", ") }}</span>{% endif %}</p>
+{% else %}<p class="muted">No live database yet. Use "Collect now" to create one.</p>{% endif %}
+<h3>Assessed collection (2–8 Nov 2026, read-only)</h3>
+{% set a = health.assessed %}
+<p>Scheduled polls: {{ a.polls.complete }} complete, {{ a.polls.partial }} partial, {{ a.polls.failed }} failed, {{ a.polls.missed }} missed.
+Requests: {{ a.request_outcomes.logical_requests }} logical + {{ a.request_outcomes.retries }} retries = {{ a.request_outcomes.http_attempts }} HTTP attempts;
+{{ a.request_outcomes.failed }} failed; {{ a.request_outcomes.quarantined }} quarantined.</p>
+{{ coverage_chart.svg|safe }}
+<figcaption>{{ coverage_chart.caption }} Source: {{ coverage_chart.source }}.</figcaption>
+<details><summary>Table view</summary><table><thead><tr><th>Local day</th><th class="num">Valid rows</th><th class="num">Possible</th></tr></thead><tbody>
+{% for r in coverage_chart.table %}<tr><td>{{ r.day }}</td><td class="num">{{ r.rows }}</td><td class="num">{{ r.possible }}</td></tr>{% endfor %}
+</tbody></table></details>
+{% set pr = results.pairs %}
+<p>Held-out test pairs: {{ pr.eligible_pairs }} of {{ pr.maximum_pairs }} eligible (native three-hourly); collected rows in the window: {{ pr.collected_rows_in_window }}. Rows and pairs are different quantities.</p>
+
+<h2>Descriptive statistics (assessed, native three-hourly)</h2>
+<table><thead><tr><th>Variable</th><th class="num">n</th><th class="num">Mean</th><th class="num">Median</th><th class="num">SD</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>
+{% for v in descriptive.variables %}<tr><td>{{ v.variable }} ({{ v.unit }})</td><td class="num">{{ v.n }}</td><td class="num">{{ "%.2f"|format(v.mean) }}</td>
+<td class="num">{{ "%.2f"|format(v.median) }}</td><td class="num">{{ "%.2f"|format(v.sd) }}</td><td class="num">{{ "%.2f"|format(v.min) }}</td><td class="num">{{ "%.2f"|format(v.max) }}</td></tr>{% endfor %}
+</tbody></table>
+<p class="muted">Post-test, descriptive only: includes the held-out weekend; pooled over eight cities, which are not independent samples; sample standard deviation. Source: snapshots/assessed_snapshot.db (read-only).</p>
+
+<h2>Decision rules (exploratory pilot screening)</h2>
+<table><tbody>
+<tr><th>Rule A: low-wind indicator</th><td>{{ results.display.rule_a }}</td><td class="muted">β_wind {{ "%+.2f"|format(results.rule_a.q3_wind_estimate) }} µg/m³ per m/s; rule needs ≤ {{ results.rule_a.threshold }}</td></tr>
+<tr><th>Rule B: six-hour prediction</th><td>{{ results.display.rule_b }}</td><td class="muted">full-model skill {{ "%.1f"|format(results.rule_b.full_skill_vs_persistence_test * 100) }}% vs persistence; rule needs ≥ 10%</td></tr>
+<tr><th>Weather adds information</th><td>{{ results.display.weather_adds_information.split(": ")[1]|capitalize }}</td><td class="muted">full model must beat the matched no-weather model</td></tr>
+</tbody></table>
+<p>{{ results.disclosure }}</p>
+
+<h2>Inference (Q1–Q4, native three-hourly)</h2>
+<table><thead><tr><th>Question</th><th>Effect measure</th><th class="num">Estimate</th><th class="num">95% interval</th><th class="num">n</th><th class="num">Clusters</th></tr></thead><tbody>
+{% for q in questions %}<tr><td>{{ q.q }}: {{ q.name }}</td><td>{{ q.unit }}</td><td class="num">{{ "%+.2f"|format(q.estimate) }}</td>
+<td class="num">[{{ "%.2f"|format(q.lo) }}, {{ "%.2f"|format(q.hi) }}]</td><td class="num">{{ q.n }}</td><td class="num">{{ q.clusters }}</td></tr>{% endfor %}
+</tbody></table>
+<p class="muted">Intervals are exploratory and conditional on assumptions; day clustering handles dependence within a day only. Holm-adjusted p-values are for transparency and enter no rule. Q4 has only five weekday clusters.</p>
+
+<h2>Model comparison (retrospective holdout)</h2>
+{{ model_chart.svg|safe }}
+<figcaption>{{ model_chart.caption }} Source: {{ model_chart.source }}.</figcaption>
+<details><summary>Table view</summary><table><thead><tr><th>Model</th><th class="num">RMSE</th><th class="num">MAE</th><th class="num">Skill vs persistence</th></tr></thead><tbody>
+{% for r in model_chart.table %}<tr><td>{{ r.label }}</td><td class="num">{{ "%.2f"|format(r.rmse) }}</td><td class="num">{{ "%.2f"|format(r.mae) }}</td><td class="num">{{ "%+.1f"|format(r.skill * 100) }}%</td></tr>{% endfor %}
+</tbody></table></details>
+
+<h2>Limits of the evidence</h2>
+<ul class="lim">{% for l in limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+
+<footer><p>{{ advisory.attribution }}</p><p>{{ advisory.disclaimer }}</p></footer>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('collect'), s=document.getElementById('collect-status');
+  b.addEventListener('click', function(){
+    b.disabled=true; s.textContent='Polling the eight cities. This can take a while if the network is slow.';
+    fetch('/api/collect-now',{method:'POST'}).then(function(r){return r.json().then(function(j){return [r.status,j];});})
+    .then(function(x){
+      var st=x[0], j=x[1];
+      if(st===409){s.textContent='A collection is already running.'; b.disabled=false; return;}
+      if(st===502){s.textContent='Collection failed for all cities ('+(j.reason_codes||[]).join(', ')+').'; b.disabled=false; return;}
+      s.textContent='Collection '+j.status+': '+j.counts.stored+' stored, '+j.counts.duplicate+' duplicate, '+j.counts.quarantined+' quarantined, '+j.counts.failed+' failed.';
+      setTimeout(function(){location.reload();},1200);
+    }).catch(function(){s.textContent='Request failed.'; b.disabled=false;});
+  });
+})();
+</script>
+</body></html>
