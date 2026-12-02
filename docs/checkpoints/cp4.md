@@ -30,7 +30,7 @@ Source of V1–V4: `results/cp4/value_measures.json` (checksum `results/cp4/valu
 |---|---|
 | Data collection and database | Frozen collector (`src/uzair/collector.py`) driven by `POST /api/collect-now` (`app/collect.py`); live rows in `data/live.db` (pilot, manual), separate from `snapshots/assessed_snapshot.db`, which is opened read-only (`mode=ro`) |
 | Pipeline and frozen models | `app/forecast.py` loads the two frozen models only after their SHA-256 matches `results/freeze/freeze_manifest.json`; reproduces the 88 committed predictions within 1e-9; no refit or retuning (Decisions 0013 section 4, 0014 section 1) |
-| Application and dashboard | `app/main.py`, `app/dashboard.py`, `app/templates/dashboard.html`; JSON API and server-rendered page |
+| Application and dashboard | `app/main.py`, `app/dashboard.py`, `app/charts.py`, `app/explore.py`, `app/templates/dashboard.html`; JSON API and server-rendered page |
 | Advisory view | `app/advisory.py`: default value is the latest observed value (persistence); forecasts in a separate experimental block; research-threshold flag 35 (25/50 sensitivity); Stale after 2 h; "Unavailable" and "Model unavailable" states |
 | Attribution and disclaimer | On every response and page; footer carries the Decision 0006 section 4 wording and links; tests in `tests/test_app_read_api.py`, `tests/test_app_advisory.py`, `tests/test_app_boundaries.py` |
 | CP3 results shown, not recomputed | `/api/results` equals the committed JSON (test); dashboard shows Rule A "No support", Rule B "Not promising" |
@@ -91,16 +91,18 @@ Expected: the guard passes and the evaluation completes (88 eligible pairs; full
 
 ## Actual results
 
+## Actual results
+
 | Verification | Actual result |
 |---|---|
-| Full automated suite (author's Windows machine) | **386 passed in 160.45 seconds**; Python 3.12, Windows, 2026-12-03 |
-| Full automated suite (cloud verification) | **386 passed**; cloud environment verification completed successfully |
-| New CP4 boundary tests | 6 tests; all passed as part of the 386-test suite |
-| Post-test guard in a throwaway copy | Passed in the cloud verification environment; the guard was run in a separate copy, not in the working repository |
-| Manual dashboard check | Page renders with the label, attribution, disclaimer, charts and table views; screenshots are retained in `docs/checkpoints/cp4-screenshots/` |
-| Live collect-now (author) | All eight cities collected; records visible in `/api/observations/latest?source=live` |
+| Full automated suite (author's Windows machine) | **399 passed in 174.83 seconds**; Python 3.12, Windows, after Decision 0015 dashboard changes |
+| Full automated suite (cloud verification) | **399 passed** after the chart dashboard (Decision 0015) |
+| New CP4 boundary tests | 6 tests; all passed as part of the full test suite |
+| Post-test guard in a throwaway copy | Previously passed on commit `521a65d`; must be rerun against the final CP4 commit after the dashboard changes |
+| Manual dashboard check | Page renders with attribution, disclaimer, 20 assessed charts and table views; two additional live-demo charts appear when live data is available |
+| Live collect-now (author) | All eight cities have live records; live charts display latest-by-city values and the trend from two valid times |
 | Assessed snapshot | SHA-256 unchanged by the test suite and by collect-now, as verified by tests |
-| Clean checkout | To be recorded in `docs/checkpoints/cp4-clean-checkout-<date>.txt` after the final submission tag is created |
+| Clean checkout | To be recorded in `docs/checkpoints/cp4-clean-checkout-<date>.txt` after final clean-checkout verification |
 
 ## Substantive change since Checkpoint 3
 

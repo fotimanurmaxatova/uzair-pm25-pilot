@@ -13,7 +13,7 @@ estimate, not a measured concentration or a health-safety judgement.
 
 Implemented: data collection, validation, provenance, SQLite storage, monitoring, stakeholder queries, assessed-snapshot verification, the CP3 statistical analysis pipeline, and the CP4 application (FastAPI service, dashboard, collect-now and advisory view).
 
-**Status (2026-12-03):** CP1, CP2 and CP3 are complete. The CP4 application implementation is complete. It has been checked in a cloud environment, and the full automated test suite passed on the author's Windows machine: **386 passed in 160.45 seconds**.
+**Status (2026-12-03):** CP1, CP2 and CP3 are complete. The CP4 application implementation is complete. It has been checked in a cloud environment, and the full automated test suite passed on the author's Windows machine: **399 passed in 174.83 seconds**.
 
 The CP3 model selection, final fit and freeze, single retrospective held-out evaluation, post-test inference and full-window EDA are complete. The freeze is recorded by `late-freeze-20261125-0954`; the held-out evaluation must not be rerun.
 
@@ -293,9 +293,10 @@ Open http://127.0.0.1:8000/ . On Linux/macOS use the same commands. Stop the ser
 
 What it does:
 
-- **Dashboard (`/`):** advisory table, six-hour forecasts, collection health, coverage chart, descriptive
-  statistics, Rule A and Rule B outcomes, Q1-Q4 results and model RMSE chart, each with its source and n.
-  Charts have a table view.
+- **Dashboard (`/`):** advisory table, six-hour forecasts, collection health, descriptive statistics, Rule A and
+  Rule B outcomes and Q1-Q4 results, shown through 20 assessed inline-SVG charts, increasing to 22 when the two separate live-demo charts are available in four sections:
+  collection and data quality, exploration of the assessed data, statistical results, and forecast models. Every chart
+  states n and its source and has a table view (Decision 0015).
 - **Collect now:** the button (or `POST /api/collect-now`) polls the eight cities once through the frozen
   collector and stores the records in `data/live.db` as pilot, manual rows labelled "Live demo — not assessed".
   It reports the outcome per city (stored, failed, quarantined, duplicate). A second request while one is

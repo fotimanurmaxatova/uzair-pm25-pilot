@@ -5,34 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UzAir pilot dashboard</title>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--text:#191919;--muted:#666666;--line:#d9d9d9;--series-1:#257de0;--base:#8a8a8a;
---warn-bg:#fff4d6;--card:#f7f7f7}
-@media (prefers-color-scheme: dark){:root{--bg:#191919;--text:#efefef;--muted:#9c9c9c;--line:#3a3a3a;--series-1:#338ced;
---base:#9c9c9c;--warn-bg:#3a3017;--card:#222222}}
-body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--text)}
-main{max-width:980px;margin:0 auto;padding:16px}
-h1{font-size:1.5rem;margin:.2rem 0}h2{font-size:1.15rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}
-.banner{background:var(--warn-bg);padding:.5rem .8rem;border-radius:6px;margin:.6rem 0}
-.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;margin:.4rem 0}
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#ffffff;--text:#191919;--muted:#5f6368;--line:#dcdfe4;
+--series-1:#257de0;--series-2:#f47230;--base:#9aa0a6;--accent:#0e3d7e;--warn-bg:#fff4d6;--hero:#0e3d7e;--hero-text:#ffffff}
+@media (prefers-color-scheme: dark){:root{--bg:#121315;--card:#1c1d20;--text:#efefef;--muted:#a0a4a8;--line:#34363a;
+--series-1:#338ced;--series-2:#e76624;--base:#7d8288;--accent:#9dc8f7;--warn-bg:#3a3017;--hero:#16314f;--hero-text:#efefef}}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}
+.hero{background:var(--hero);color:var(--hero-text);padding:1.2rem 1rem 1rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1rem}.hero .wrap{padding:0}
+h1{font-size:1.6rem;margin:0 0 .2rem}.hero p{margin:.2rem 0;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:.2rem;overflow-x:auto;padding:.35rem 1rem}
+nav a{white-space:nowrap;padding:.3rem .7rem;border-radius:999px;text-decoration:none;color:var(--text);font-size:.9rem}
+nav a:hover{background:var(--bg)}
+section{padding:1rem 0 .4rem}h2{font-size:1.25rem;margin:.6rem 0 .2rem}h3{font-size:1rem;margin:1.1rem 0 .3rem}figure.card h3{margin:.1rem 0 .3rem}
+.intro{color:var(--muted);margin:.1rem 0 .8rem}
+.banner{background:var(--warn-bg);padding:.5rem .8rem;border-radius:8px;margin:.6rem 0}
+.muted{color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin:.9rem 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.kpi .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:1.25rem;font-weight:650;margin:.1rem 0}.kpi .n{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:.9rem}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+figure.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;margin:0}
+figure.wide{grid-column:1/-1}figure.wide svg{max-width:760px;margin:0 auto}.panel{margin:.6rem 0}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.legend{display:flex;gap:1rem;font-size:.82rem;margin:.1rem 0 .2rem}.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.sw-s1{background:var(--series-1)}.sw-s2{background:var(--series-2)}.sw-base{background:var(--base)}
+table{border-collapse:collapse;width:100%;margin:.4rem 0;font-size:.9rem}
 th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}th{font-weight:600}
 .num{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:0 .4rem;border:1px solid var(--line);border-radius:4px}
-.stale{font-weight:600}button{font:inherit;padding:.45rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-button[disabled]{opacity:.6;cursor:wait}figure{margin:.8rem 0;padding:.6rem;background:var(--card);border-radius:6px}
-figcaption{font-size:.85rem;color:var(--muted)}svg{width:100%;height:auto}.lbl{font-size:12px;fill:var(--text)}.val{font-size:12px;fill:var(--text)}
-.axis{stroke:var(--line);stroke-width:1}.s1{fill:var(--series-1)}.base{fill:var(--base)}
-details summary{cursor:pointer;color:var(--muted)}ul.lim li{margin:.2rem 0}footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
+.stale{font-weight:600}button{font:inherit;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--series-1);background:var(--series-1);color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+svg{width:100%;height:auto;display:block}.lbl{font-size:12px;fill:var(--text)}.val{font-size:12px;fill:var(--text);font-variant-numeric:tabular-nums}
+.tick,.axl,.reflbl{font-size:11px;fill:var(--muted)}.cellw{font-size:12px;fill:#fff}
+.axis{stroke:var(--muted);stroke-width:1}svg .gl{stroke:var(--line);stroke-width:1}
+.s1{fill:var(--series-1)}.s2{fill:var(--series-2)}.base{fill:var(--base)}
+.ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ln.s1{stroke:var(--series-1)}.ln.s2{stroke:var(--series-2)}
+.dot.s1{fill:var(--series-1)}.dot.s2{fill:var(--series-2)}.pt{stroke:var(--card);stroke-width:1.2;fill-opacity:.8}
+.thr{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}.fitln{stroke:var(--text);stroke-width:2}
+.ci{stroke:var(--series-1);stroke-width:2.4}.stem{stroke:var(--line);stroke-width:2}.band{fill:var(--series-2);opacity:.13}
+details summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+ul.lim li{margin:.25rem 0}footer{margin:2rem 0 1.5rem;font-size:.85rem;color:var(--muted)}
+.empty{padding:1.4rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 </style>
 </head>
-<body><main>
+<body>
+{% macro fig(f) %}
+<figure class="card{% if f.wide %} wide{% endif %}">
+<h3>{{ f.title }}</h3>
+{% if f.legend %}<div class="legend">{% for cls, name in f.legend %}<span><i class="sw-{{ cls }}"></i>{{ name }}</span>{% endfor %}</div>{% endif %}
+{{ f.svg|safe }}
+<figcaption>{{ f.caption }} Source: {{ f.source }}.</figcaption>
+<details><summary>Table view</summary><table><thead><tr>{% for h in f.table.head %}<th{% if not loop.first %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in f.table.rows %}<tr>{% for c in r %}<td{% if not loop.first %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></details>
+</figure>
+{% endmacro %}
+<header class="hero"><div class="wrap">
 <h1>UzAir: modelled PM2.5 in Uzbek cities</h1>
-<p class="muted">Seven-day exploratory pilot (2–8 Nov 2026) and a live demonstration of the collection system.</p>
-<p class="banner"><strong>{{ advisory.meta.label }}</strong> applies to the advisory below and to collect-now records.
+<p>Seven-day exploratory pilot (2–8 Nov 2026) with a live demonstration of the collection system. {{ figure_count }} charts, each with a table view.</p>
+<p><strong>{{ advisory.meta.label }}</strong> applies to the advisory below and to collect-now records.
 CP3 results below are the <strong>{{ health.assessed.label }}</strong>.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#overview">Overview</a><a href="#advisory">Live advisory</a><a href="#collection">Collection</a><a href="#explore">Exploration</a>
+<a href="#inference">Statistics</a><a href="#models">Models</a><a href="#rules">Decision rules</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
 
-<h2>Advisory (live demonstration)</h2>
-<p>{{ advisory.default_basis }}</p>
+<section id="overview"><h2>Overview</h2>
+<div class="kpis">{% for k in kpis %}<div class="kpi"><div class="l">{{ k.label }}</div><div class="v">{{ k.value }}</div><div class="n">{{ k.note }}</div></div>{% endfor %}</div>
+<p class="muted">{{ results.disclosure }}</p></section>
+
+<section id="advisory"><h2>Advisory (live demonstration)</h2>
+<p class="intro">{{ advisory.default_basis }}</p>
 <p><button id="collect" type="button">Collect now</button>
 <span id="collect-status" role="status" aria-live="polite" class="muted"></span></p>
+<div class="panel">
 <table>
 <thead><tr><th>City</th><th class="num">Latest PM2.5 (µg/m³)</th><th>Valid time (UTC) and data age</th><th>Research-threshold flag</th></tr></thead>
 <tbody>
@@ -46,10 +96,10 @@ CP3 results below are the <strong>{{ health.assessed.label }}</strong>.</p>
 {% else %}<td class="num">–</td><td colspan="2" class="muted">{{ c.note }}</td>{% endif %}
 </tr>
 {% endfor %}
-</tbody></table>
+</tbody></table></div>
 <h3>Six-hour-ahead forecasts</h3>
 <p class="banner"><strong>{{ advisory.experimental_label }}</strong></p>
-<table>
+<div class="panel"><table>
 <thead><tr><th>City</th><th>Status</th><th class="num">Persistence</th><th class="num">No-weather</th><th class="num">Full</th><th>Target time (UTC)</th></tr></thead>
 <tbody>
 {% for c in advisory.cities %}{% set f = c.experimental_forecast %}
@@ -62,61 +112,56 @@ CP3 results below are the <strong>{{ health.assessed.label }}</strong>.</p>
 {% elif f.status == "model_unavailable" %}<td colspan="5">Model unavailable. {{ f.reason }}</td>
 {% else %}<td colspan="5">Unavailable: {{ f.reason }}</td>{% endif %}</tr>
 {% endfor %}
-</tbody></table>
+</tbody></table></div>
 <p class="muted">Forecasts use only exact t, t−3 h and t−6 h rows of the same city on the native three-hourly UTC grid; a missing row gives "Unavailable", never a substitute.</p>
-
-<h2>Collection health</h2>
-<h3>Live demonstration database</h3>
 {% set lo = health.live.request_outcomes %}
 {% if lo %}
 <p>Requests: {{ lo.logical_requests }} logical ({{ lo.success }} successful, {{ lo.failed }} failed, {{ lo.duplicate }} duplicate,
 {{ lo.quarantined }} quarantined); {{ lo.retries }} retries, {{ lo.http_attempts }} HTTP attempts.
 {% if health.live.stale_alert %}<span class="tag stale">Stale alert: {{ health.live.stale_cities|join(", ") }}</span>{% endif %}</p>
 {% else %}<p class="muted">No live database yet. Use "Collect now" to create one.</p>{% endif %}
-<h3>Assessed collection (2–8 Nov 2026, read-only)</h3>
+{% if live_figures %}<div class="grid">{% for f in live_figures %}{{ fig(f) }}{% endfor %}</div>
+{% else %}<div class="empty">Live charts appear here after the first "Collect now" (a trend needs two or more valid times).</div>{% endif %}
+</section>
+
+{% for sec in sections %}
+<section id="{{ sec.id }}"><h2>{{ sec.title }}</h2><p class="intro">{{ sec.intro }}</p>
+{% if sec.id == "collection" %}
 {% set a = health.assessed %}
 <p>Scheduled polls: {{ a.polls.complete }} complete, {{ a.polls.partial }} partial, {{ a.polls.failed }} failed, {{ a.polls.missed }} missed.
 Requests: {{ a.request_outcomes.logical_requests }} logical + {{ a.request_outcomes.retries }} retries = {{ a.request_outcomes.http_attempts }} HTTP attempts;
-{{ a.request_outcomes.failed }} failed; {{ a.request_outcomes.quarantined }} quarantined.</p>
-{{ coverage_chart.svg|safe }}
-<figcaption>{{ coverage_chart.caption }} Source: {{ coverage_chart.source }}.</figcaption>
-<details><summary>Table view</summary><table><thead><tr><th>Local day</th><th class="num">Valid rows</th><th class="num">Possible</th></tr></thead><tbody>
-{% for r in coverage_chart.table %}<tr><td>{{ r.day }}</td><td class="num">{{ r.rows }}</td><td class="num">{{ r.possible }}</td></tr>{% endfor %}
-</tbody></table></details>
-{% set pr = results.pairs %}
-<p>Held-out test pairs: {{ pr.eligible_pairs }} of {{ pr.maximum_pairs }} eligible (native three-hourly); collected rows in the window: {{ pr.collected_rows_in_window }}. Rows and pairs are different quantities.</p>
-
-<h2>Descriptive statistics (assessed, native three-hourly)</h2>
-<table><thead><tr><th>Variable</th><th class="num">n</th><th class="num">Mean</th><th class="num">Median</th><th class="num">SD</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>
+{{ a.request_outcomes.failed }} failed; {{ a.request_outcomes.quarantined }} quarantined.
+{% set pr = results.pairs %}Held-out test pairs: {{ pr.eligible_pairs }} of {{ pr.maximum_pairs }} eligible (native three-hourly); collected rows in the window: {{ pr.collected_rows_in_window }}. Rows and pairs are different quantities.</p>
+{% endif %}
+<div class="grid">{% for f in sec.figures %}{{ fig(f) }}{% endfor %}</div>
+{% if sec.id == "explore" %}
+<h3>Descriptive statistics (assessed, native three-hourly)</h3>
+<div class="panel"><table><thead><tr><th>Variable</th><th class="num">n</th><th class="num">Mean</th><th class="num">Median</th><th class="num">SD</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>
 {% for v in descriptive.variables %}<tr><td>{{ v.variable }} ({{ v.unit }})</td><td class="num">{{ v.n }}</td><td class="num">{{ "%.2f"|format(v.mean) }}</td>
 <td class="num">{{ "%.2f"|format(v.median) }}</td><td class="num">{{ "%.2f"|format(v.sd) }}</td><td class="num">{{ "%.2f"|format(v.min) }}</td><td class="num">{{ "%.2f"|format(v.max) }}</td></tr>{% endfor %}
-</tbody></table>
+</tbody></table></div>
 <p class="muted">Post-test, descriptive only: includes the held-out weekend; pooled over eight cities, which are not independent samples; sample standard deviation. Source: snapshots/assessed_snapshot.db (read-only).</p>
+{% endif %}
+{% if sec.id == "inference" %}
+<div class="panel"><table><thead><tr><th>Question</th><th>Effect measure</th><th class="num">Estimate</th><th class="num">95% interval</th><th class="num">n</th><th class="num">Clusters</th></tr></thead><tbody>
+{% for q in questions %}<tr><td>{{ q.q }}: {{ q.name }}</td><td>{{ q.unit }}</td><td class="num">{{ "%+.2f"|format(q.estimate) }}</td>
+<td class="num">[{{ "%.2f"|format(q.lo) }}, {{ "%.2f"|format(q.hi) }}]</td><td class="num">{{ q.n }}</td><td class="num">{{ q.clusters }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">Intervals are exploratory and conditional on assumptions; day clustering handles dependence within a day only. Holm-adjusted p-values are for transparency and enter no rule. Q4 has only five weekday clusters.</p>
+{% endif %}
+</section>
+{% endfor %}
 
-<h2>Decision rules (exploratory pilot screening)</h2>
-<table><tbody>
+<section id="rules"><h2>Decision rules (exploratory pilot screening)</h2>
+<div class="panel"><table><tbody>
 <tr><th>Rule A: low-wind indicator</th><td>{{ results.display.rule_a }}</td><td class="muted">β_wind {{ "%+.2f"|format(results.rule_a.q3_wind_estimate) }} µg/m³ per m/s; rule needs ≤ {{ results.rule_a.threshold }}</td></tr>
 <tr><th>Rule B: six-hour prediction</th><td>{{ results.display.rule_b }}</td><td class="muted">full-model skill {{ "%.1f"|format(results.rule_b.full_skill_vs_persistence_test * 100) }}% vs persistence; rule needs ≥ 10%</td></tr>
 <tr><th>Weather adds information</th><td>{{ results.display.weather_adds_information.split(": ")[1]|capitalize }}</td><td class="muted">full model must beat the matched no-weather model</td></tr>
-</tbody></table>
-<p>{{ results.disclosure }}</p>
+</tbody></table></div>
+<p>{{ results.disclosure }}</p></section>
 
-<h2>Inference (Q1–Q4, native three-hourly)</h2>
-<table><thead><tr><th>Question</th><th>Effect measure</th><th class="num">Estimate</th><th class="num">95% interval</th><th class="num">n</th><th class="num">Clusters</th></tr></thead><tbody>
-{% for q in questions %}<tr><td>{{ q.q }}: {{ q.name }}</td><td>{{ q.unit }}</td><td class="num">{{ "%+.2f"|format(q.estimate) }}</td>
-<td class="num">[{{ "%.2f"|format(q.lo) }}, {{ "%.2f"|format(q.hi) }}]</td><td class="num">{{ q.n }}</td><td class="num">{{ q.clusters }}</td></tr>{% endfor %}
-</tbody></table>
-<p class="muted">Intervals are exploratory and conditional on assumptions; day clustering handles dependence within a day only. Holm-adjusted p-values are for transparency and enter no rule. Q4 has only five weekday clusters.</p>
-
-<h2>Model comparison (retrospective holdout)</h2>
-{{ model_chart.svg|safe }}
-<figcaption>{{ model_chart.caption }} Source: {{ model_chart.source }}.</figcaption>
-<details><summary>Table view</summary><table><thead><tr><th>Model</th><th class="num">RMSE</th><th class="num">MAE</th><th class="num">Skill vs persistence</th></tr></thead><tbody>
-{% for r in model_chart.table %}<tr><td>{{ r.label }}</td><td class="num">{{ "%.2f"|format(r.rmse) }}</td><td class="num">{{ "%.2f"|format(r.mae) }}</td><td class="num">{{ "%+.1f"|format(r.skill * 100) }}%</td></tr>{% endfor %}
-</tbody></table></details>
-
-<h2>Limits of the evidence</h2>
-<ul class="lim">{% for l in limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+<section id="limits"><h2>Limits of the evidence</h2>
+<ul class="lim">{% for l in limitations %}<li>{{ l }}</li>{% endfor %}</ul></section>
 
 <footer><p>{{ advisory.attribution }}</p><p>{{ advisory.disclaimer }}</p>
 <p class="sources">Air-quality forecast data: Copernicus Atmosphere Monitoring Service (CAMS), CAMS Global atmospheric composition forecasts (DOI: 10.24381/04a0b097), accessed through the Open-Meteo Air Quality API.

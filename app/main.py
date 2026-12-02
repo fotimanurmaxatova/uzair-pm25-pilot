@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict
 from app import advisory as adv
 from app import collect as col
 from app import dashboard as dash
+from app import explore as ex
 from app import forecast as fc
 from app import services as svc
 from app.config import ATTRIBUTION, DISCLAIMER, ROOT, Settings
@@ -38,7 +39,15 @@ def create_app(settings=None):
 
     @app.get("/", response_class=HTMLResponse)
     def dashboard(request: Request, s: Settings = Depends(cfg)):
-        ctx = dash.build_context(health(s), advisory(s), coverage(s), results(s), descriptive(s))
+        snap = open_ro(s.snapshot)
+        live = svc.open_live(s.live_db)
+        try:
+            explore = ex.collect(snap, live, s.results_dir)
+        finally:
+            snap.close()
+            if live is not None:
+                live.close()
+        ctx = dash.build_context(health(s), advisory(s), coverage(s), results(s), descriptive(s), explore)
         return templates.TemplateResponse(request, "dashboard.html", ctx)
 
     @app.get("/api/health")

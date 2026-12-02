@@ -34,12 +34,14 @@ def test_empty_dashboard_renders_with_required_wording_and_no_error(tmp_path):
 def test_new_valid_record_appears_on_the_page_after_collect(tmp_path):
     c, _ = client(tmp_path, fetch=make_fetch(W, A))
     before = text_of(c.get("/").text)
-    assert "no live observation stored yet" in before and "31.5" not in before
+    adv_before = text_of(c.get("/").text.split('id="advisory"')[1].split("</table>")[0])
+    assert "no live observation stored yet" in before and "31.5" not in adv_before
     assert c.post("/api/collect-now").status_code == 200
     page = c.get("/")
     after = text_of(page.text)
     assert "no live observation stored yet" not in after
-    assert after.count("31.5") == 8 and "2026-11-02T04:00:00Z" in after          # eight cities, fixture value
+    table = text_of(page.text.split('id="advisory"')[1].split("</table>")[0])
+    assert table.count("31.5") == 8 and "2026-11-02T04:00:00Z" in table             # eight cities, fixture value
     assert "16 logical (16 successful, 0 failed, 0 duplicate" in re.sub(r"\s+", " ", after)
     # collect-now needs no manual step on the page itself: opening / is one GET and shows the data (V3)
     assert page.status_code == 200
@@ -63,7 +65,7 @@ def test_charts_show_n_source_and_the_committed_values(tmp_path):
         assert f"{ev[k]['rmse']:.2f}" in html
     assert "n = 88 eligible native three-hourly forecast pairs" in html and "n = 424 of 448 possible native rows" in html
     assert "results/evaluation/test_metrics.json" in html and "snapshots/assessed_snapshot.db" in html
-    assert html.count("<details>") == 2 and html.count("<svg") == 2                # a table view for each chart
+    assert html.count("<svg") >= 18 and html.count("<details>") == html.count("<svg")   # a table view for each chart
 
 
 def test_descriptive_statistics_equal_an_independent_calculation(tmp_path):
