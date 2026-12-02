@@ -1,0 +1,337 @@
+{
+ "generated_at_utc": "2026-12-02T18:08:34Z",
+ "python": "3.12.6",
+ "platform": "Windows-11-10.0.22000-SP0",
+ "baseline": {
+  "V1_seconds": 87.14,
+  "V1_entries": 10,
+  "V2_wrong": 1,
+  "V2_entries": 10,
+  "V3_manual_steps": 30,
+  "source": "docs/baseline/manual-baseline.md (one attempt, 5 cities, PM2.5 and wind speed)"
+ },
+ "V1": {
+  "mocked": {
+   "unit": "seconds",
+   "n": 240,
+   "runs": 30,
+   "median": 0.038478100032079965,
+   "p95": 0.08703940000850707,
+   "max": 1.0592574000474997,
+   "mode": "mocked"
+  },
+  "definition": "median seconds from a city's last API response being received to its record being returned by GET /api/observations/latest; processing only, network excluded; the manual baseline (87.14 s for 10 entries) has different timing boundaries, so the comparison is indicative, not equivalent"
+ },
+ "V2": {
+  "seeded_total": 23,
+  "seeded_caught": 23,
+  "seeded_caught_share": 1.0,
+  "controls_total": 5,
+  "controls_accepted": 5,
+  "seeded_cases": [
+   {
+    "case": "humidity below 0",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "humidity above 100",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "humidity not a number",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "not_a_number"
+    ]
+   },
+   {
+    "case": "negative wind speed",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "missing wind speed",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "missing_value"
+    ]
+   },
+   {
+    "case": "wind in km/h",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "wrong_wind_unit"
+    ]
+   },
+   {
+    "case": "wind direction above 360",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "temperature above 60",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "pressure below 700",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "pressure in kPa",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "wrong_pressure_unit"
+    ]
+   },
+   {
+    "case": "negative precipitation",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "weather bad timestamp",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "bad_time"
+    ]
+   },
+   {
+    "case": "weather not JSON",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "invalid_json"
+    ]
+   },
+   {
+    "case": "weather without current",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "missing_current"
+    ]
+   },
+   {
+    "case": "PM2.5 negative",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "PM2.5 above 1000",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "PM2.5 missing",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "missing_value"
+    ]
+   },
+   {
+    "case": "PM2.5 greater than PM10",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "pm_inconsistent"
+    ]
+   },
+   {
+    "case": "PM2.5 wrong unit",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "wrong_pm_unit"
+    ]
+   },
+   {
+    "case": "NO2 negative",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "out_of_range"
+    ]
+   },
+   {
+    "case": "air quality not JSON",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "invalid_json"
+    ]
+   },
+   {
+    "case": "air quality without current",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "missing_current"
+    ]
+   },
+   {
+    "case": "weather and air-quality times 3 h apart",
+    "caught": true,
+    "outcomes": [
+     "quarantined"
+    ],
+    "reason_codes": [
+     "time_mismatch"
+    ]
+   }
+  ],
+  "control_cases": [
+   {
+    "case": "humidity 0",
+    "accepted": true
+   },
+   {
+    "case": "humidity 100",
+    "accepted": true
+   },
+   {
+    "case": "PM2.5 0",
+    "accepted": true
+   },
+   {
+    "case": "PM2.5 equal to PM10",
+    "accepted": true
+   },
+   {
+    "case": "unmodified fixture",
+    "accepted": true
+   }
+  ],
+  "assessed_quarantined_records": 0,
+  "assessed_valid_rows": 1311,
+  "assessed_logical_requests": 2656,
+  "assessed_quarantine_rate_of_valid_rows": 0.0,
+  "note": "The frozen collector does not apply the stale-timestamp and location-echo checks; they are audited after collection (decision 0008) and are not in the seeded set. Seeded and assessed denominators differ and are not a like-for-like comparison."
+ },
+ "V3": {
+  "baseline_manual_steps": 30,
+  "baseline_breakdown": "2 columns x 5 statistics (mean, median, SD, min, max) x 3 actions (select, formula, Enter)",
+  "dashboard_manual_analysis_steps": 0,
+  "dashboard_navigation_steps": 1,
+  "evidence": "GET / returns the descriptive statistics table (tests/test_app_dashboard.py, tests/test_cp4_value.py)"
+ },
+ "V4": {
+  "baseline_persistence_rmse": 8.868701350049152,
+  "best_frozen_model_by_test_rmse": "noweather",
+  "note": "The best-by-test label is descriptive only; the frozen choice and Rule B are unchanged (decision 0013 section 7).",
+  "models": {
+   "full": {
+    "rmse": 8.122264540336964,
+    "skill_vs_persistence": 0.08416528872156137,
+    "skill_ci95_indicative": [
+     -0.23752169131505751,
+     0.3101488588793138
+    ],
+    "rmse_diff_vs_persistence": -0.7464368097121881,
+    "rmse_diff_ci95_indicative": [
+     -3.2706910878193796,
+     1.502306561145149
+    ]
+   },
+   "noweather": {
+    "rmse": 7.372548433052093,
+    "skill_vs_persistence": 0.16870033818297048,
+    "skill_ci95_indicative": [
+     -0.1436514723828104,
+     0.43848007281728174
+    ],
+    "rmse_diff_vs_persistence": -1.496152916997059,
+    "rmse_diff_ci95_indicative": [
+     -4.54915424969036,
+     0.9867920862588653
+    ]
+   }
+  },
+  "pairs": 88,
+  "rule_b_promising": false,
+  "sources": [
+   "results/evaluation/test_metrics.json",
+   "results/evaluation/block_bootstrap.json"
+  ]
+ }
+}
