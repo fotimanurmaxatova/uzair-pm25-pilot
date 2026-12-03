@@ -1,0 +1,16 @@
+CP4 clean-checkout verification
+Date: 2026-12-03
+Commit tested: 067a717
+Branch: main
+Environment: Python 3.12.6
+Dependencies: requirements.txt and requirements-app.txt
+
+Command:
+.venv\Scripts\python.exe -m pytest -q
+
+Result:
+399 passed, 1 warning in 196.93s
+0 failed
+
+Warning:
+StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.
