@@ -278,6 +278,8 @@ Commit generated outputs under `results/` and retain the distinction between pre
 
 ## CP4 application (decisions 0013 and 0014)
 
+### Run the app
+
 A FastAPI service with a server-rendered dashboard. It reads the assessed CP3 snapshot read-only, collects new
 live demonstration data on request, and shows an advisory view. No API key, account, Docker or authentication
 is needed.

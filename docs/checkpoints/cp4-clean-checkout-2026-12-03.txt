@@ -14,3 +14,21 @@ Result:
 
 Warning:
 StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.
+
+
+Post-test verification on submission tag
+Clone command: git clone https://github.com/fotimanurmaxatova/uzair-pm25-pilot.git uzair-cp4-posttest-20261203
+Checkout command: git checkout cp4-submission
+Dependency command: python -m pip install -r requirements.txt -r requirements-post-test.txt -r requirements-app.txt
+Dependency installation: successful; pip reported packages already satisfied in C:\Users\admin\UzAir_projects\clean-check\.venv\ and installed the editable uzair package.
+Tested commit: f3615adc8914e433bf4ee66fb395497fce23daf0
+Post-test command: python -m analysis.evaluate --post-test
+Post-test output: results/post_test/20261203T055127Z/
+Eligible native pairs: 88 (maximum 112; collected rows in window 104; no usable pair 16; late feature rows 0)
+Full model: RMSE 8.1223; MAE 6.2230; skill 0.0842
+No-weather model: RMSE 7.3725; MAE 5.4661; skill 0.1687
+Persistence: RMSE 8.8687; MAE 6.4977; skill 0.0000
+Rule B promising: false
+Weather adds information: false
+Post-test git status --short: ?? results/post_test/20261203T055127Z/
+Note: post-test appended after tag cp4-submission; code unchanged.
