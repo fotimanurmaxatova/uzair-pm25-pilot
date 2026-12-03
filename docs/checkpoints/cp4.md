@@ -60,7 +60,6 @@ python -m venv .venv
 
 Linux/macOS: the same with `python3`, `.venv/bin/python` and `/` path separators.
 
-Then, in a browser at http://127.0.0.1:8000/ : press "Collect now", reload, and compare the advisory table, health section and `/api/observations/latest?source=live`. Record the result in `docs/checkpoints/cp4-clean-checkout-<date>.txt` and the screenshots in `docs/checkpoints/cp4-screenshots/`.
 
 ### Post-test guard in a throwaway copy (Windows CMD)
 
