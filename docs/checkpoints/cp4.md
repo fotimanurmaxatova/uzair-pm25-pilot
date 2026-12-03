@@ -99,7 +99,7 @@ Expected: the guard passes and the evaluation completes (88 eligible pairs; full
 | Manual dashboard check | Page renders with attribution, disclaimer, 20 assessed charts and table views; two additional live-demo charts appear when live data is available |
 | Live collect-now (author) | All eight cities have live records; live charts display latest-by-city values and the trend from two valid times |
 | Assessed snapshot | SHA-256 unchanged by the test suite and by collect-now, as verified by tests |
-| Clean checkout | To be recorded in `docs/checkpoints/cp4-clean-checkout-<date>.txt` after final clean-checkout verification |
+| Clean checkout | `docs/checkpoints/cp4-clean-checkout-2026-12-03.txt`: 399 passed, 1 warning in 196.93 seconds; annotated tag `cp4-submission`, commit `f3615adc8914e433bf4ee66fb395497fce23daf0` |
 
 ## Substantive change since Checkpoint 3
 
