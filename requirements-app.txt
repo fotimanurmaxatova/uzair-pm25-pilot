@@ -1,0 +1,8 @@
+# CP4 application dependencies (decision 0013 section 1). requirements.txt is a frozen path and is not changed.
+-r requirements.txt
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.55.0
+jinja2==3.1.6
+httpx==0.29.0

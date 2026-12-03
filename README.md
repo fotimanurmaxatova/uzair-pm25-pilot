@@ -11,14 +11,21 @@ estimate, not a measured concentration or a health-safety judgement.
 
 ## Status
 
-Implemented: data collection, validation, provenance, SQLite storage, monitoring, stakeholder queries, assessed-snapshot verification, and the CP3 statistical analysis pipeline.
+Implemented: data collection, validation, provenance, SQLite storage, monitoring, stakeholder queries, assessed-snapshot verification, the CP3 statistical analysis pipeline, and the CP4 application (FastAPI service, dashboard, collect-now and advisory view).
 
-Status (2026-11-26): CP1, CP2, and the CP3 analytical workflow are complete. CP3 model selection, final fit and freeze, the single retrospective held-out evaluation, post-test inference, and full-window EDA are complete. The freeze is recorded by `late-freeze-20261125-0954`. The CP3 checkpoint report is complete; README and evidence-register documentation are undergoing final review. The held-out evaluation must not be rerun.
+**Status (2026-12-03):** CP1, CP2 and CP3 are complete. The CP4 application implementation is complete. It has been checked in a cloud environment, and the full automated test suite passed on the author's Windows machine: **399 passed in 174.83 seconds**.
+
+The CP3 model selection, final fit and freeze, single retrospective held-out evaluation, post-test inference and full-window EDA are complete. The freeze is recorded by `late-freeze-20261125-0954`; the held-out evaluation must not be rerun.
+
+The CP4 application is on the `cp4-app` branch and is documented in `docs/checkpoints/cp4.md` and Decisions 0013 and 0014. The final CP4 clean-checkout verification, submission tag and final commit hash will be recorded in the evidence register when those release steps are completed.
+
+**Official submission deadline:** 14 December 2026, as stated in the LMS. There are no separate submission deadlines for CP1, CP2, CP3 or CP4. All checkpoints and their supporting evidence are submitted together as part of the complete project.
 
 ## Requirements
 
 Python 3.10 or newer (developed on 3.12, Windows). Internet access for live
-collection; the tests use fake responses and need no network.
+collection and for the CP4 collect-now button; the tests use fake responses and need no network.
+The CP4 application needs the extra packages in `requirements-app.txt` (no API key or account).
 
 ## Clean install (Windows)
 
@@ -27,9 +34,10 @@ git clone https://github.com/fotimanurmaxatova/uzair-pm25-pilot.git
 cd uzair-pm25-pilot
 python -m venv .venv
 .venv\Scripts\activate
-pip install -e .
-pip install pytest
-pip install -r requirements.txt
+python -m pip install -e .
+python -m pip install pytest
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
 ```
 
 ## Clean install (Linux/macOS)
@@ -42,6 +50,7 @@ source .venv/bin/activate
 python -m pip install -e .
 python -m pip install pytest
 python -m pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
 ```
 
 ## Run the tests
@@ -50,7 +59,7 @@ python -m pip install -r requirements.txt
 python -m pytest -v
 ```
 
-Expected: all tests pass. The test suite is maintained as the project evolves.
+Expected: all tests pass (the CP4 application tests need `requirements-app.txt`). The test suite is maintained as the project evolves.
 
 ## Collect and read back
 
@@ -223,7 +232,7 @@ The command creates a numbered run directory under `results/selection/` (for exa
 python -m analysis.freeze
 ```
 
-The command uses the assessed snapshot and selection results by default. It writes freeze artefacts and a manifest under `results/freeze/`. Commit these outputs, then create the annotated `late-freeze-YYYYMMDD-HHMM` tag for the completed freeze.
+The command uses the assessed snapshot and selection results by default. It writes freeze artefacts and a manifest under `results/freeze/`. Commit these outputs, then create the annotated `late-freeze` tag for the completed freeze.
 
 ### 4. Between the freeze tag and the first test evaluation
 
@@ -267,6 +276,66 @@ python -m analysis.eda --mode full
 
 Commit generated outputs under `results/` and retain the distinction between pre-freeze and post-evaluation analysis.
 
+## CP4 application (decisions 0013 and 0014)
+
+A FastAPI service with a server-rendered dashboard. It reads the assessed CP3 snapshot read-only, collects new
+live demonstration data on request, and shows an advisory view. No API key, account, Docker or authentication
+is needed.
+
+Install and run (Windows CMD, from the repository root with the virtual environment active):
+
+```cmd
+pip install -r requirements-app.txt
+python -m uvicorn app.main:app
+```
+
+Open http://127.0.0.1:8000/ . On Linux/macOS use the same commands. Stop the server with Ctrl+C.
+
+What it does:
+
+- **Dashboard (`/`):** advisory table, six-hour forecasts, collection health, descriptive statistics, Rule A and
+  Rule B outcomes and Q1-Q4 results, shown through 20 assessed inline-SVG charts, increasing to 22 when the two separate live-demo charts are available in four sections:
+  collection and data quality, exploration of the assessed data, statistical results, and forecast models. Every chart
+  states n and its source and has a table view (Decision 0015).
+- **Collect now:** the button (or `POST /api/collect-now`) polls the eight cities once through the frozen
+  collector and stores the records in `data/live.db` as pilot, manual rows labelled "Live demo — not assessed".
+  It reports the outcome per city (stored, failed, quarantined, duplicate). A second request while one is
+  running returns 409; all cities failing returns 502. It waits for the poll to finish, so with a poor network
+  it can take minutes. `data/live.db` is created automatically, is not committed (`data/*.db` is ignored) and
+  never enters CP3 analysis.
+- **Advisory:** the default value per city is the latest observed modelled PM2.5 (the persistence baseline).
+  The two frozen model forecasts are shown separately under the label "Experimental. Retrospective two-day
+  holdout of 88 forecasts; not evidence of operational skill." The "research-threshold flag" uses 35 µg/m³
+  (25 and 50 as sensitivity values); it is not a health or safety limit.
+- **Stale data:** data age is calculated from the observation valid time. Data older than 2 hours is marked
+  "Stale"; a city with no live row is shown as stale. A forecast needs a model-grid (three-hourly UTC) origin
+  and exact t-3 h and t-6 h rows, so on a new `data/live.db` forecasts are "Unavailable" with a reason until
+  enough rows exist. If a frozen model file does not match its recorded SHA-256, the advisory shows
+  "Model unavailable".
+- **Attribution and disclaimer** appear on every page and API response.
+
+JSON endpoints: `/api/health`, `/api/observations/latest?source=live|assessed&limit=N`, `/api/advisory`,
+`/api/coverage`, `/api/results`, `/api/descriptive`, and `POST /api/collect-now`. Interactive API documentation
+is served at `/docs`.
+
+To add live rows from the command line instead of the button (manual pilot rows, same database):
+
+```cmd
+python -m uzair.cli --db data\live.db collect
+```
+
+Do not use `--assessed` for the live database; the assessed window closed on 8 November 2026.
+
+Stakeholder-value measures V1-V4 (mocked HTTP, no network) are regenerated with:
+
+```cmd
+python -m tools.measure_value
+```
+
+This rewrites `results/cp4/value_measures.json` and its `.sha256`; V1 timings differ slightly between runs.
+Validate the whole project with `python -m pytest -q`. The post-test guard (`python -m analysis.evaluate --post-test`)
+writes into the repository, so run it only in a throwaway copy (see `docs/checkpoints/cp4.md`).
+
 ## Data sources and attribution
 
 - Weather and air-quality data:
@@ -285,8 +354,9 @@ Commit generated outputs under `results/` and retain the distinction between pre
   runs), at most 1,536 per day with maximum retries, below the free-API limits
   (see `docs/decisions/0006-data-licence-and-rate-limits.md`). This assumes the
   scheduler is configured and running.
-- Pending: the exact CAMS attribution wording for the dashboard and report is
-  verified before CP4 (tracked in decision 0006).
+- Attribution: the dashboard footer carries the wording and links required by
+  decision 0006 section 4 (Open-Meteo, CAMS Global with DOI 10.24381/04a0b097,
+  CC BY 4.0); a test checks it. The report and figures repeat it.
 - City coordinates: reference table, see
   `docs/decisions/0005-city-coordinates.md`.
 
@@ -295,6 +365,8 @@ Commit generated outputs under `results/` and retain the distinction between pre
 ```text
 src/uzair/        collector, validation, database, queries, CLI
 analysis/         CP3: guarded data layer, selection, freeze, single test evaluation, Q1-Q4 inference, EDA
+app/              CP4: FastAPI service, dashboard, collect-now, advisory (never imported by the packages above)
+tools/            CP4: value-measure script (V1-V4)
 migrations/       SQL schema and city seed (applied in order)
 scripts/          scheduler script
 tests/            automated tests; tests/fixtures/ holds fake API responses
@@ -317,11 +389,13 @@ results/          selection runs, freeze artefacts, evaluation, inference and ED
 
 - `docs/decisions/` (API parameters, time alignment, weather model, city
   coordinates, data licence and rate limits, assessed-collection controls,
-  operating the assessed collection, late model freeze)
+  operating the assessed collection, late model freeze, CP4 scope 0013 and
+  implementation notes 0014)
 - `docs/approval/approval-record.md`
 - `docs/incidents/`
 - `docs/coverage/`
 - `docs/protocol/analysis-protocol.md`
+- `docs/checkpoints/cp4.md` (CP4 report) and `docs/checkpoints/evidence-register.md`
 - `docs/ai/ai-log.md`
 
 ## Scope and limits
