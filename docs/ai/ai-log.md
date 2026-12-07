@@ -171,8 +171,7 @@ had been run by the end of this work.
 
 Tool: ChatGPT (OpenAI), chat interface.
 
-ChatGPT was used for limited review and guidance on a few minor documentation and consistency issues. All project code, tests, selection, freeze operations, Git actions and substantive project documentation were prepared and carried out by me.
-
+ChatGPT was used for limited review and guidance on a few minor documentation and consistency issues during this session. In this session I made the repository changes, ran the selection and freeze operations and performed the Git actions myself. This statement covers the 2026-11-25 session only; AI assistance with code, tests and documentation in other periods is recorded in the other entries of this log.
 ### 2026-11-22 to 2026-11-24: CP3 repository review support
 
 Tool: Claude (Anthropic), chat interface and Claude Code.
@@ -216,42 +215,36 @@ I updated the README, CP3 checkpoint report, demo-output note and evidence regis
 
 Claude provided review suggestions and wording assistance. I independently checked the evidence, made the final decisions and carried out the repository changes and verification.
 
-### 2026-11-29 to 2026-12-03: CP4 planning, implementation review and verification
+### 2026-11-29 to 2026-12-03: CP4 planning, implementation support and verification
 
-**AI tool used:** Claude (Anthropic), chat interface and cloud environment.
+**AI tool used:** Claude (Anthropic), chat interface and Claude Code cloud environment.
 
-**Purpose:** Obtain limited assistance with the CP4 dashboard HTML and use a cloud environment to review and verify the completed CP4 implementation.
+**Purpose:** Plan the CP4 integrated application within the CP3 constraints, draft issue texts, generate the dashboard template, and review and verify the completed implementation.
 
 ### Assistance provided
 
-- Generated the dashboard HTML code used in `app/templates/dashboard.html`.
-- Reviewed the completed CP4 implementation and its documentation for consistency with Decisions 0013 and 0014.
-- Checked the CP4 test suite and the post-test guard in a separate cloud copy of the repository.
-- Reviewed the dashboard attribution and disclaimer wording and the documented CP4 boundaries.
+- **Planning (2026-11-29).** Claude produced a written CP4 plan: the protected paths that must not change (Decision 0011 section 8), a separate top-level `app/` package, a separate `data/live.db` for collect-now, the endpoint list (`/api/health`, `/api/observations/latest`, `/api/coverage`, `/api/results`, `POST /api/collect-now` with 409/502 behaviour), the advisory rules (persistence as default, frozen models labelled experimental, exact t-3/t-6 lags, research-threshold flag), a list of test cases, and the definitions of value measures V1–V4.
+- **Issue drafts (2026-11-29).** Claude drafted the texts and acceptance criteria for the CP4 issues (#28–#35).
+- **Decision 0013.** The scope and constraints in Decision 0013 are based on this plan.
+- **Dashboard template.** Claude generated the dashboard HTML in `app/templates/dashboard.html`.
+- **Review and verification.** Claude reviewed the completed implementation and documentation against Decisions 0013 and 0014, ran the test suite and the post-test guard in a separate cloud copy, and reviewed the attribution and disclaimer wording.
 
-### My own work and contribution
+### My own work and decisions
 
-I independently planned and implemented the CP4 application and its functionality, including the FastAPI service, API endpoints, data collection integration, advisory logic, forecast integration, database separation, stakeholder-value measurement scripts, automated tests and project integration.
-
-I made the implementation decisions, reviewed and adapted the code, maintained the repository, ran the application on my Windows machine, tested live collection for all eight cities, and checked the dashboard in a browser.
-
-I maintained the project documentation and made the final decisions and repository edits. I used AI assistance for review, feedback and wording suggestions on some documentation, but checked and approved the final content myself.
+- I reviewed the plan and decided what to adopt, change or leave out.
+- I wrote the remaining CP4 application code, tests and value-measure script, integrated them with the frozen collector and models, and made the commits.
+- I ran the application on my Windows machine, ran live collection for all eight cities and checked the dashboard in a browser.
+- I made the final decisions on the documentation and on all repository changes.
 
 ### Verification
 
-The completed CP4 test suite was checked in a cloud environment. The cloud verification reported **386 passing tests** and a successful post-test guard run in a separate throwaway copy of the repository.
-
-I independently ran the full test suite on my Windows machine on 2026-12-03:
-
-- Command: `.venv\Scripts\python.exe -m pytest -q`
-- Result: **386 passed**
-- Duration: **160.45 seconds**
-- Environment: Windows, Python 3.12
-
-The cloud verification was used as an additional check. It does not replace my own implementation, review or local testing.
+- Cloud run at commit `521a65d`, before the dashboard charts commit: **386 passed**.
+- Windows run on 2026-12-03 at the same stage (`.venv\Scripts\python.exe -m pytest -q`, Python 3.12): **386 passed** in 160.45 seconds.
+- Commit `1540795` added the dashboard charts and 13 tests. Final clean-checkout run on 2026-12-03 (`docs/checkpoints/cp4-clean-checkout-2026-12-03.txt`): **399 passed**, 1 warning, in 196.93 seconds.
+- Post-test guard: passed in a separate throwaway copy of the repository.
 
 ### Scope of AI-generated work
 
-The dashboard HTML in `app/templates/dashboard.html` was generated with AI assistance. The remaining CP4 implementation, project code, tests, integration and documentation were completed and maintained by me. AI-generated suggestions were reviewed rather than treated as verified project evidence.
-
-No AI-generated result was accepted as evidence without checking it against the repository, tests or application behaviour.
+- **Generated by Claude:** the CP4 plan and issue texts, which were then adapted, and the dashboard HTML template.
+- **Not generated by AI:** the rest of the application code, tests and integration.
+- **Review only:** Claude's review comments were checked against the code and the test results; they were not treated as evidence on their own.
