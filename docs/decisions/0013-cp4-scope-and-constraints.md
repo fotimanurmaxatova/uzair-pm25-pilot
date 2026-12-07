@@ -2,6 +2,8 @@
 
 **Status:** Accepted 2026-11-30 20:05:41 (Asia/Tashkent, UTC+5). Accepted by the project author before any CP4 application code commit.
 
+**Record note (added 2026-12-07):** This decision was first committed in `409c6cc` (2026-12-02 23:49:26 +0500), after the first CP4 application commit `b3d1d85` (2026-12-02 23:34:18 +0500). Acceptance criterion 1 was therefore not met in the Git history. See "Record correction" at the end of this file.
+
 **Related:** Decisions 0007, 0009, 0010, 0011 (section 8), 0012; issue #7 (to remain open); CP4 issues #28–#35. Relevant Module Leader communications are retained as project evidence; they do not constitute approval of every technical choice in this decision.
 
 ## Context
@@ -139,3 +141,13 @@ These are personal development targets, not official checkpoint deadlines. The M
 4. Live demonstration data remains isolated in `data/live.db` and is never used in CP3 analysis or reported CP3 results.
 5. After the last CP4 commit, `python -m analysis.evaluate --post-test` passes in a clean throwaway copy of the repository.
 6. Issue #7 remains open unless separately resolved through its own acceptance criteria.
+
+## Record correction (added 2026-12-07)
+
+**What the Git history shows.** The first commit containing this file is `409c6cc3ca14a6c8fd82b359bdf0121567d34f18` (2026-12-02 23:49:26 +0500, "Restore accepted CP4 decision 0013"). The first CP4 application commit is `b3d1d85e63330f9d4c5f45ba7d3d1f0da28319a9` (2026-12-02 23:34:18 +0500). Acceptance criterion 1 ("committed before the first commit under `app/`") is **not met**.
+
+**What happened.** I wrote and accepted this decision locally on 2026-11-30 at 20:05:41, the time in the Status line, but I did not commit it. The uncommitted file was later deleted from my working copy. After the application commits I restored it from [source, e.g. my saved copy / the chat where the text was drafted] with the same content and committed it as `409c6cc`; "Restore" in the commit message refers to this. The text was not changed to match the implementation. Because the file was never committed before `409c6cc`, the 2026-11-30 acceptance time and the unchanged content are my own record; the Git history cannot confirm them.
+
+**Effect.** The CP4 constraints in this decision (frozen paths, read-only assessed snapshot, separate `data/live.db`, advisory wording) are checked by tests (`tests/test_app_boundaries.py`, `tests/test_app_collect.py`) and by the post-test guard, not by the order of commits. The history was not rewritten; this note was added in a new commit.
+
+**Lesson.** Decision records are now committed as soon as they are accepted, before any related implementation work.
