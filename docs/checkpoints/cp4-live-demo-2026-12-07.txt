@@ -1,0 +1,682 @@
+CP4 live collect-now demonstration (recorded after the cp4-submission tag) 
+Repository commit: 70780515b097b9b77accf17386607ef967cb9f86
+Recorded: Mon 12/07/2026 20:20:47.28 Asia/Tashkent, Windows 
+Python 3.12.6
+ 
+== Assessed snapshot SHA-256 BEFORE 
+SHA256 hash of snapshots\assessed_snapshot.db:
+9ff58bb40ffc09ed2a7ff929d7a2f6ecce85b12b9c5bcdf55ef427ae1693d6c2
+CertUtil: -hashfile command completed successfully.
+ 
+== 1. POST /api/collect-now (first request) 
+{
+    "cities": {
+        "Tashkent": {
+            "outcome": "stored"
+        },
+        "Samarkand": {
+            "outcome": "stored"
+        },
+        "Bukhara": {
+            "outcome": "stored"
+        },
+        "Andijan": {
+            "outcome": "stored"
+        },
+        "Namangan": {
+            "outcome": "stored"
+        },
+        "Fergana": {
+            "outcome": "stored"
+        },
+        "Nukus": {
+            "outcome": "stored"
+        },
+        "Urgench": {
+            "outcome": "stored"
+        }
+    },
+    "counts": {
+        "stored": 8,
+        "duplicate": 0,
+        "quarantined": 0,
+        "failed": 0
+    },
+    "retries": 2,
+    "started_at_utc": "2026-12-07T15:20:47Z",
+    "finished_at_utc": "2026-12-07T15:21:50Z",
+    "new_observations": 8,
+    "read_back": "GET /api/observations/latest?source=live",
+    "status": "complete",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); air quality from CAMS Global via the Open-Meteo Air Quality API. Values are modelled grid-cell estimates, not station readings.",
+    "disclaimer": "General information, not medical advice. The research threshold is not a safety limit.",
+    "meta": {
+        "source": "live",
+        "label": "Live demo \u0432\u0402\u201d not assessed"
+    }
+}
+ 
+== 2. GET /api/observations/latest?source=live 
+{
+    "observations": [
+        {
+            "city": "Tashkent",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:02Z",
+            "pm2_5": 49.5,
+            "pm10": 51.3,
+            "nitrogen_dioxide": 54.8,
+            "temperature_2m": -3.1,
+            "relative_humidity_2m": 99.0,
+            "wind_speed_ms": 0.18,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Samarkand",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:05Z",
+            "pm2_5": 13.0,
+            "pm10": 14.1,
+            "nitrogen_dioxide": 12.2,
+            "temperature_2m": 2.4,
+            "relative_humidity_2m": 82.0,
+            "wind_speed_ms": 3.16,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Bukhara",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:17Z",
+            "pm2_5": 4.9,
+            "pm10": 7.7,
+            "nitrogen_dioxide": 4.0,
+            "temperature_2m": 4.5,
+            "relative_humidity_2m": 89.0,
+            "wind_speed_ms": 3.03,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Andijan",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:35Z",
+            "pm2_5": 30.0,
+            "pm10": 31.4,
+            "nitrogen_dioxide": 38.4,
+            "temperature_2m": 3.5,
+            "relative_humidity_2m": 87.0,
+            "wind_speed_ms": 0.52,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Namangan",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:45Z",
+            "pm2_5": 17.2,
+            "pm10": 18.0,
+            "nitrogen_dioxide": 23.4,
+            "temperature_2m": 3.9,
+            "relative_humidity_2m": 75.0,
+            "wind_speed_ms": 3.37,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Fergana",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:46Z",
+            "pm2_5": 31.8,
+            "pm10": 32.9,
+            "nitrogen_dioxide": 31.0,
+            "temperature_2m": 2.7,
+            "relative_humidity_2m": 88.0,
+            "wind_speed_ms": 0.89,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Nukus",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:49Z",
+            "pm2_5": 8.7,
+            "pm10": 10.3,
+            "nitrogen_dioxide": 2.2,
+            "temperature_2m": -3.0,
+            "relative_humidity_2m": 79.0,
+            "wind_speed_ms": 3.38,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        },
+        {
+            "city": "Urgench",
+            "observation_hour_utc": "2026-12-07T15:00:00Z",
+            "collected_at_utc": "2026-12-07T15:21:50Z",
+            "pm2_5": 2.4,
+            "pm10": 2.8,
+            "nitrogen_dioxide": 4.4,
+            "temperature_2m": -0.1,
+            "relative_humidity_2m": 85.0,
+            "wind_speed_ms": 3.36,
+            "is_native_step": 1,
+            "is_pilot": 1,
+            "acquisition_mode": "manual",
+            "data_age_hours": 0.36,
+            "stale": false
+        }
+    ],
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); air quality from CAMS Global via the Open-Meteo Air Quality API. Values are modelled grid-cell estimates, not station readings.",
+    "disclaimer": "General information, not medical advice. The research threshold is not a safety limit.",
+    "meta": {
+        "source": "live",
+        "label": "Live demo \u0432\u0402\u201d not assessed"
+    }
+}
+ 
+== 3. GET /api/health 
+{
+    "status": "ok",
+    "assessed": {
+        "valid_rows": 1311,
+        "possible_rows": 1344,
+        "polls": {
+            "complete": 163,
+            "partial": 1,
+            "failed": 2,
+            "missed": 2
+        },
+        "requests": 2656,
+        "quarantined_requests": 0,
+        "request_outcomes": {
+            "logical_requests": 2656,
+            "success": 2630,
+            "failed": 26,
+            "duplicate": 0,
+            "rejected_other": 0,
+            "quarantined": 0,
+            "retries": 88,
+            "http_attempts": 2744,
+            "failed_by_reason": [
+                {
+                    "reason": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+                    "n": 17
+                },
+                {
+                    "reason": "HTTP 503",
+                    "n": 8
+                },
+                {
+                    "reason": "URLError: <urlopen error timed out>",
+                    "n": 1
+                }
+            ],
+            "quarantine_by_reason": []
+        },
+        "latency_ms": [
+            {
+                "endpoint": "weather",
+                "n": 1311,
+                "min": 453,
+                "median": 905,
+                "p95": 2671,
+                "max": 14110
+            },
+            {
+                "endpoint": "air_quality",
+                "n": 1319,
+                "min": 390,
+                "median": 780,
+                "p95": 2687,
+                "max": 8328
+            }
+        ],
+        "source": "assessed",
+        "label": "Assessed CP3 snapshot (read-only)"
+    },
+    "live": {
+        "source": "live",
+        "label": "Live demo \u0432\u0402\u201d not assessed",
+        "database_present": true,
+        "request_outcomes": {
+            "logical_requests": 16,
+            "success": 16,
+            "failed": 0,
+            "duplicate": 0,
+            "rejected_other": 0,
+            "quarantined": 0,
+            "retries": 2,
+            "http_attempts": 18,
+            "failed_by_reason": [],
+            "quarantine_by_reason": []
+        },
+        "cities": {
+            "Tashkent": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Samarkand": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Bukhara": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Andijan": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Namangan": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Fergana": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Nukus": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            },
+            "Urgench": {
+                "latest_valid_utc": "2026-12-07T15:00:00Z",
+                "data_age_hours": 0.36,
+                "stale": false,
+                "last_outcome": "success"
+            }
+        },
+        "stale_cities": [],
+        "stale_alert": false
+    },
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); air quality from CAMS Global via the Open-Meteo Air Quality API. Values are modelled grid-cell estimates, not station readings.",
+    "disclaimer": "General information, not medical advice. The research threshold is not a safety limit."
+}
+ 
+== 4. GET /api/advisory 
+{
+    "default_basis": "Default value: latest observed (modelled) PM2.5, i.e. the persistence baseline. Rule B did not establish the weather model as promising and Rule A found no support for a low-wind indicator.",
+    "experimental_label": "Experimental. Retrospective two-day holdout of 88 forecasts; not evidence of operational skill.",
+    "stale_after_hours": 2,
+    "issued_at_utc": "2026-12-07T15:21:50Z",
+    "cities": [
+        {
+            "city": "Tashkent",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:02Z",
+                "pm2_5": 49.5,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": true
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": true
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Samarkand",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:05Z",
+                "pm2_5": 13.0,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": false
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Bukhara",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:17Z",
+                "pm2_5": 4.9,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": false
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Andijan",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:35Z",
+                "pm2_5": 30.0,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": true
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Namangan",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:45Z",
+                "pm2_5": 17.2,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": false
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Fergana",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:46Z",
+                "pm2_5": 31.8,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": true
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Nukus",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:49Z",
+                "pm2_5": 8.7,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": false
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        },
+        {
+            "city": "Urgench",
+            "latest": {
+                "valid_utc": "2026-12-07T15:00:00Z",
+                "received_utc": "2026-12-07T15:21:50Z",
+                "pm2_5": 2.4,
+                "data_age_hours": 0.36,
+                "stale": false,
+                "research_threshold_flag": {
+                    "primary": {
+                        "threshold": 35,
+                        "at_or_above": false
+                    },
+                    "sensitivity": [
+                        {
+                            "threshold": 25,
+                            "at_or_above": false
+                        },
+                        {
+                            "threshold": 50,
+                            "at_or_above": false
+                        }
+                    ]
+                }
+            },
+            "experimental_forecast": {
+                "status": "unavailable",
+                "reason": "no stored row at exactly t-3 h",
+                "origin_valid_utc": "2026-12-07T15:00:00Z"
+            }
+        }
+    ],
+    "evidence": {
+        "rule_a": "No support",
+        "rule_b": "Not promising",
+        "weather_adds_information": "Weather adds information: no"
+    },
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); air quality from CAMS Global via the Open-Meteo Air Quality API. Values are modelled grid-cell estimates, not station readings.",
+    "disclaimer": "General information, not medical advice. The research threshold is not a safety limit.",
+    "meta": {
+        "source": "live",
+        "label": "Live demo \u0432\u0402\u201d not assessed"
+    }
+}
+ 
+== 5. POST /api/collect-now again in the same hour (duplicate handling) 
+{
+    "cities": {
+        "Tashkent": {
+            "outcome": "duplicate"
+        },
+        "Samarkand": {
+            "outcome": "duplicate"
+        },
+        "Bukhara": {
+            "outcome": "duplicate"
+        },
+        "Andijan": {
+            "outcome": "duplicate"
+        },
+        "Namangan": {
+            "outcome": "duplicate"
+        },
+        "Fergana": {
+            "outcome": "duplicate"
+        },
+        "Nukus": {
+            "outcome": "duplicate"
+        },
+        "Urgench": {
+            "outcome": "duplicate"
+        }
+    },
+    "counts": {
+        "stored": 0,
+        "duplicate": 8,
+        "quarantined": 0,
+        "failed": 0
+    },
+    "retries": 1,
+    "started_at_utc": "2026-12-07T15:21:51Z",
+    "finished_at_utc": "2026-12-07T15:22:28Z",
+    "new_observations": 0,
+    "read_back": "GET /api/observations/latest?source=live",
+    "status": "no_new_data",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); air quality from CAMS Global via the Open-Meteo Air Quality API. Values are modelled grid-cell estimates, not station readings.",
+    "disclaimer": "General information, not medical advice. The research threshold is not a safety limit.",
+    "meta": {
+        "source": "live",
+        "label": "Live demo \u0432\u0402\u201d not assessed"
+    }
+}
+ 
+== 6. CLI read-back and provenance from data\live.db 
+Urgench      valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:50Z pm2.5=2.4 wind=3.4m/s native=1 pilot=1
+Nukus        valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:49Z pm2.5=8.7 wind=3.4m/s native=1 pilot=1
+Fergana      valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:46Z pm2.5=31.8 wind=0.9m/s native=1 pilot=1
+Namangan     valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:45Z pm2.5=17.2 wind=3.4m/s native=1 pilot=1
+Andijan      valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:35Z pm2.5=30.0 wind=0.5m/s native=1 pilot=1
+Bukhara      valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:17Z pm2.5=4.9 wind=3.0m/s native=1 pilot=1
+Samarkand    valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:05Z pm2.5=13.0 wind=3.2m/s native=1 pilot=1
+Tashkent     valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:02Z pm2.5=49.5 wind=0.2m/s native=1 pilot=1
+obs 8 Urgench valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:50Z mode=manual pilot=1 v=0.1.0+7078051
+  weather run 15 http=200 1187ms retry=0 model=best_match sha256=2cb182ccd107b132
+  air-qual run 16 http=200 500ms retry=0 domain=cams_global sha256=b1fa8ec1c2480045
+obs 7 Nukus valid=2026-12-07T15:00:00Z recv=2026-12-07T15:21:49Z mode=manual pilot=1 v=0.1.0+7078051
+  weather run 13 http=200 1062ms retry=0 model=best_match sha256=51efa2e6cfcf31cb
+  air-qual run 14 http=200 1594ms retry=0 domain=cams_global sha256=b1e3e31445f375a4
+checked 32 raw responses, 0 hash mismatches
+ 
+== Assessed snapshot SHA-256 AFTER 
+SHA256 hash of snapshots\assessed_snapshot.db:
+9ff58bb40ffc09ed2a7ff929d7a2f6ecce85b12b9c5bcdf55ef427ae1693d6c2
+CertUtil: -hashfile command completed successfully.
+
+## Live demonstration record (added 2026-12-07, after the `cp4-submission` tag)
+
+A live collect-now run against the Open-Meteo APIs was recorded on 2026-12-07 (Windows, Python 3.12.6, fresh clone at commit `70780515b097b9b77accf17386607ef967cb9f86`): `docs/checkpoints/cp4-live-demo-2026-12-07.txt`.
+
+- First `POST /api/collect-now`: 8 of 8 cities stored, 0 failed, 0 quarantined (2 retries).
+- The 8 new rows are returned by `GET /api/observations/latest?source=live` (`is_pilot=1`, `acquisition_mode=manual`, not stale) and appear in `/api/health` and `/api/advisory`. Tashkent (49.5 µg/m³) is at or above the 35 µg/m³ research threshold. Experimental forecasts are "unavailable: no stored row at exactly t-3 h", as expected for a new `data/live.db`.
+- Second request in the same hour: 8 of 8 duplicates, no rows written.
+- CLI read-back, provenance (HTTP status, retries, SHA-256, collector version) and hash verification: 32 raw responses, 0 mismatches.
+- Assessed snapshot SHA-256 `9ff58bb40ffc09ed2a7ff929d7a2f6ecce85b12b9c5bcdf55ef427ae1693d6c2` before and after, matching `snapshots/MANIFEST.json`.
+
+The label appears as `\u0432\u0402\u201d` instead of an em dash because the Windows `curl | python -m json.tool` pipe decoded the UTF-8 output as cp1251. This is a recording artefact, not an application error; the file is kept unedited. This record was added after the checkpoint tag and does not change the `cp4-submission` commit.
+
