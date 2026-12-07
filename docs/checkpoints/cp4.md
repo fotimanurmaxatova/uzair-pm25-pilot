@@ -3,7 +3,7 @@
 **Tag:** `cp4-submission` (annotated; created after the clean-checkout run, see below)  
 **Full commit hash:** Recorded in `docs/checkpoints/evidence-register.md` in a commit made after the tag (a commit cannot contain its own hash).  
 **Issues:** CP4 issues #28–#35 (closed with links to this report); #7 remains open by decision.  
-**Decisions:** 0013 (scope, fixed before any CP4 code), 0014 (implementation notes, including the use of the frozen row derivation); 0006 section 4 (attribution).  
+**Decisions:** 0013 (scope; first committed after the first application commit, see its record correction), 0014 (implementation notes, including the use of the frozen row derivation); 0006 section 4 (attribution).  
 **Application commits on `cp4-app`:** `b3d1d85` (app, read API, collect-now, advisory, dashboard), `c44f527` (application tests), `d7333b5` (value measures V1–V4), `1540795` (dashboard charts and exploration). Documentation commit: recorded in the evidence register.
 **Frozen CP1–CP3 state:** collector `0726522`; `cp3-submission` `49d555beb284f4e2bbc67791b23d26c5efb1e393`; model freeze `late-freeze-20261125-0954`. None of it was changed.
 
@@ -119,3 +119,31 @@ Checkpoint 3 produced the statistical evidence and the frozen models. Checkpoint
 - Forecast skill is not demonstrated: Rule B returned "Not promising" on a two-day weekend holdout.
 - The application has no authentication and is run locally; Docker, model refitting and retuning are out of scope.
 - Descriptive statistics pool eight cities and include the held-out weekend; they are not inference.
+
+## Live demonstration record (added 2026-12-07, after the `cp4-submission` tag)
+
+A live collect-now run against the Open-Meteo APIs was recorded on 2026-12-07 (Windows, Python 3.12.6, fresh clone at commit `70780515b097b9b77accf17386607ef967cb9f86`): `docs/checkpoints/cp4-live-demo-2026-12-07.txt`.
+
+- First `POST /api/collect-now`: 8 of 8 cities stored, 0 failed, 0 quarantined (2 retries).
+- The 8 new rows are returned by `GET /api/observations/latest?source=live` (`is_pilot=1`, `acquisition_mode=manual`, not stale) and appear in `/api/health` and `/api/advisory`. Tashkent (49.5 µg/m³) is at or above the 35 µg/m³ research threshold. Experimental forecasts are "unavailable: no stored row at exactly t-3 h", as expected for a new `data/live.db`.
+- Second request in the same hour: 8 of 8 duplicates, no rows written.
+- CLI read-back, provenance (HTTP status, retries, SHA-256, collector version) and hash verification: 32 raw responses, 0 mismatches.
+- Assessed snapshot SHA-256 `9ff58bb40ffc09ed2a7ff929d7a2f6ecce85b12b9c5bcdf55ef427ae1693d6c2` before and after, matching `snapshots/MANIFEST.json`.
+
+The label appears as `вЂ”` instead of an em dash because the Windows `curl | python -m json.tool` pipe decoded the UTF-8 output as cp1251. This is a recording artefact, not an application error; the file is kept unedited. This record was added after the checkpoint tag and does not change the `cp4-submission` commit.
+
+## Issue-to-implementation traceability (added 2026-12-07)
+
+The CP4 commits do not contain issue references. The table below links each CP4 issue to the commits, tests and evidence that implement and verify it. It was compiled after the tag from the Git history; it does not change any commit.
+
+| Issue | Work item | Implementation commits | Verification | Status |
+|---|---|---|---|---|
+| #28 | Decision 0013: scope, data separation, advisory wording | `409c6cc` (first committed after `b3d1d85`; see the record correction in Decision 0013) | `tests/test_app_boundaries.py`; post-test guard in a throwaway copy | Closed; acceptance criterion 1 not met and disclosed |
+| #29 | App skeleton, read endpoints, health and coverage | `b3d1d85` | `tests/test_app_read_api.py`, `tests/test_app_health_coverage.py` (`c44f527`) | Closed |
+| #30 | `POST /api/collect-now` into `data/live.db` | `b3d1d85` | `tests/test_app_collect.py` (`c44f527`), including the end-to-end new-record test; live record `docs/checkpoints/cp4-live-demo-2026-12-07.txt` | Closed |
+| #31 | Advisory and frozen-model forecast service | `b3d1d85` | `tests/test_app_advisory.py`, `tests/test_app_forecast.py` (`c44f527`) | Closed |
+| #32 | Dashboard | `b3d1d85`, `1540795` | `tests/test_app_dashboard.py` (`c44f527`, `1540795`), `tests/test_app_charts.py` (`1540795`) | Closed |
+| #33 | Automated tests and end-to-end new-record test | `c44f527`, `521a65d`, `1540795` | 386 tests at `521a65d`; 399 at `1540795` and in `docs/checkpoints/cp4-clean-checkout-2026-12-03.txt` | Closed |
+| #34 | Stakeholder-value measures V1–V4 | `d7333b5` | `tests/test_cp4_value.py` (`c44f527`); `results/cp4/value_measures.json` | Closed |
+| #35 | Checkpoint evidence, README and clean-checkout reproduction | `521a65d`, `b54920c`, `f3615ad`, `4e115c8` | `docs/checkpoints/cp4-clean-checkout-2026-12-03.txt`; tag `cp4-submission` | Closed |
+| #7 | Final attribution | — | Attribution test in `tests/test_app_dashboard.py` | Open by decision |

@@ -17,7 +17,7 @@ Implemented: data collection, validation, provenance, SQLite storage, monitoring
 
 The CP3 model selection, final fit and freeze, single retrospective held-out evaluation, post-test inference and full-window EDA are complete. The freeze is recorded by `late-freeze-20261125-0954`; the held-out evaluation must not be rerun.
 
-The CP4 application is on the `cp4-app` branch and is documented in `docs/checkpoints/cp4.md` and Decisions 0013 and 0014. The final CP4 clean-checkout verification, submission tag and final commit hash will be recorded in the evidence register when those release steps are completed.
+The CP4 application was developed on the `cp4-app` branch and merged into `main` (`067a717`). It is documented in `docs/checkpoints/cp4.md` and Decisions 0013, 0014 and 0015. The CP4 submission tag is `cp4-submission` (`f3615adc8914e433bf4ee66fb395497fce23daf0`); the clean-checkout record is `docs/checkpoints/cp4-clean-checkout-2026-12-03.txt` and a live collect-now record is `docs/checkpoints/cp4-live-demo-2026-12-07.txt`. All checkpoint hashes are in `docs/checkpoints/evidence-register.md`.
 
 **Official submission deadline:** 14 December 2026, as stated in the LMS. There are no separate submission deadlines for CP1, CP2, CP3 or CP4. All checkpoints and their supporting evidence are submitted together as part of the complete project.
 
